@@ -1,0 +1,20 @@
+{% extends "jobs/auth_base.html" %}
+{% block title %}Verify email{% endblock %}
+{% block content %}
+<a class="back-link" href="{% url 'jobs:forgot_password' %}">← Use a different email</a>
+<div class="auth-heading auth-heading-spaced">
+    <span class="eyebrow">ONE LAST CHECK</span>
+    <h2>Check your<br>inbox.</h2>
+    <p>Enter the six-digit code we sent to your registered email. It expires in five minutes.</p>
+</div>
+<form method="post" class="auth-form">
+    {% csrf_token %}
+    <div class="mb-4">
+        <label class="form-label" for="otp">Verification code</label>
+        <input class="form-control otp-input" id="otp" name="otp" type="text" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="one-time-code" placeholder="000000" required>
+    </div>
+    <button class="btn btn-forest w-100 auth-submit" type="submit">
+        Verify code <span aria-hidden="true">→</span>
+    </button>
+</form>
+{% endblock %}
